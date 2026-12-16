@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "username": "alanttran",
+    "profileId": 577
+  },
+  "business": {
+    "name": "Marie Leslie Photography",
+    "telephone": "+15053443171",
+    "url": "https://dralantran.org/",
+    "address": {
+      "streetAddress": "3768 C Hawkins st. NE Ste C",
+      "addressLocality": "Albuquerque",
+      "addressRegion": "NM",
+      "postalCode": "87109",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "latitude": 35.1546,
+      "longitude": -106.57
+    }
+  },
+  "custom": {
+    "serviceRadiusMiles": 25
+  }
+}
