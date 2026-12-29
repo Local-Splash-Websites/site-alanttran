@@ -1,4 +1,11 @@
 /* Alan T. Tran, M.D. — site styles (single responsive version) */
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/old-standard-tt-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Old Standard TT";font-style:italic;font-weight:400;font-display:swap;src:url("/assets/fonts/old-standard-tt-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/old-standard-tt-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("/assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/fraunces-latin-opsz-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url("/assets/fonts/fraunces-latin-opsz-italic.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2")}
 :root{
   --pink:#B3155A;          /* the practice's darker pink */
   --pink-dark:#8E1047;
@@ -95,7 +102,7 @@ p{margin:0 0 1em}
 
 /* Home hero */
 .hero{position:relative;background-size:cover;background-position:center 30%;color:#fff;min-height:min(78vh,680px);display:flex;align-items:center}
-.hero-slides{position:absolute;inset:0;overflow:hidden;z-index:0;background:#3a2f38 url("/assets/img/hero-procedures-collage.webp") center 30%/cover no-repeat}
+.hero-slides{position:absolute;inset:0;overflow:hidden;z-index:0;background:#3a2f38 url("/assets/img/hero-procedures-collage.webp?v=20261229") center 30%/cover no-repeat}
 .hero-slide{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity 1.4s ease-in-out}
 .hero-slide.is-active{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,22,30,.72) 0%,rgba(30,22,30,.45) 55%,rgba(30,22,30,.15) 100%)}
@@ -158,7 +165,7 @@ p{margin:0 0 1em}
 .points{list-style:none;padding:0;margin:26px 0 0}
 .points li{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
 .pnum{font-family:var(--display);font-style:italic;color:var(--pink);font-size:1.8rem;line-height:1;min-width:44px}
-.points h4{margin:0 0 4px;font-family:var(--display);font-weight:600}
+.points h3{font-size:1.15rem;margin:0 0 4px;font-family:var(--display);font-weight:600}
 .points p{margin:0;color:var(--gray);font-size:.95rem}
 
 .testimonials{padding:90px 0}
@@ -206,7 +213,7 @@ p{margin:0 0 1em}
 .prose h2{font-size:1.7rem}
 .prose h3{color:var(--ink);margin-top:1.4em}
 .prose h3:first-child,.prose h2:first-child{margin-top:0}
-.prose h4{color:var(--pink);font-family:var(--display);font-weight:600;margin-top:1.2em}
+.prose h3.sub-h,.prose h4{color:var(--pink);font-family:var(--display);font-weight:600;margin-top:1.2em}
 .prose ul,.prose ol{padding-left:0;list-style:none;margin:0 0 1.2em}
 .prose ul li{position:relative;padding-left:24px;margin-bottom:.45em}
 .prose ul li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
@@ -406,3 +413,40 @@ p{margin:0 0 1em}
   .hero-slide{background-size:contain;background-position:center;background-repeat:no-repeat}
   .hero-inner{padding-top:32px;padding-bottom:40px}
 }
+
+/* Service pages: section headings are h2/h3 for a correct outline, styled like the former h3/h4 */
+.prose h2.sec-h{font-size:clamp(1.25rem,1.8vw,1.5rem);text-transform:none;letter-spacing:0;margin-top:1.4em}
+.prose h2.sec-h:first-child{margin-top:0}
+.prose h3.sub-h{font-size:1.15rem}
+.closing p{font-family:var(--display);font-style:italic;font-weight:400;color:var(--pink);font-size:1.6rem;line-height:1.2;margin:0}
+/* Questions and answers */
+.faq{padding:60px 0;background:var(--beige)}
+.faq h2{font-size:1.7rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px}
+.faq summary{cursor:pointer;padding:16px 48px 16px 20px;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.5rem;line-height:1;color:var(--pink)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary h3{display:inline;font-size:1.12rem;margin:0}
+.faq summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.faq details p{padding:0 20px 18px;margin:0}
+.faq .small{margin:18px 0 0;color:#5f5f5f}
+.compare{width:100%;border-collapse:collapse;margin:0 0 1.4em}
+.compare th,.compare td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th{color:var(--pink)}
+@media (max-width:600px){.hero-slide.is-first{background-image:url("/assets/img/hero-procedures-collage-828.webp")!important}.hero-slides{background-image:url("/assets/img/hero-procedures-collage-828.webp")}}
+.dots .dot{width:24px;height:24px;border:7px solid transparent;background-clip:padding-box;box-sizing:border-box}
+.dots{gap:4px}
+/* Desktop header: keep phone, menu and consultation button on screen at laptop widths */
+@media (min-width:961px) and (max-width:1760px){
+  .header-contact-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (min-width:1181px) and (max-width:1440px){
+  .header-inner{gap:16px}
+  .nav-list{gap:0}
+  .nav-list>li>a{padding:10px 9px}
+  .header-cta{padding:13px 16px;font-size:.88rem}
+  .logo-name{font-size:1.85rem}
+}
+@media (min-width:961px) and (max-width:1100px){.header-inner{gap:12px}.nav-list{gap:0}.nav-list>li>a{padding:10px 7px;font-size:.95rem}.logo-name{font-size:1.65rem}}
+@media (max-width:350px){.logo-mark{display:none}}
